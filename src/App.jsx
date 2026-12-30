@@ -40,8 +40,12 @@ export default function App() {
   }
 
   // Rektor beslutar aktivt om steg 3 – triggas inte automatiskt
+  // Beslutet syns också i elevens logg, så att mentor och elevhälsan ser det
   function beslutaSteg3(studentId, value) {
     updateStudent(studentId, s => ({ ...s, steg3Beslut: value }))
+    addLog(studentId, 'Utredning', value
+      ? 'Rektor har beslutat om fördjupad utredning (steg 3).'
+      : 'Rektor har ångrat beslutet om steg 3.')
   }
 
   function addStudent(data) {

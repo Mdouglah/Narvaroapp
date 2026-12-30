@@ -1,8 +1,21 @@
+import { useRef, useState } from 'react'
 import { getStegColor, getStegLabel } from '../data.js'
 import { Badge, Avatar, Card } from './UI.jsx'
 import styles from './RektorView.module.css'
 
-export default function RektorView({ students }) {
+export default function RektorView({ students, beslutaSteg3 }) {
+  const [besked, setBesked] = useState('')
+  const beskedRef = useRef(null)
+
+  function besluta(student, value) {
+    beslutaSteg3(student.id, value)
+    setBesked(value
+      ? `Beslutet är registrerat. ${student.name} är nu på steg 3 och ärendet leds av elevhälsan.`
+      : `Beslutet om steg 3 är ångrat för ${student.name}.`)
+    // Knappen man tryckte på försvinner – flytta markeringen till beskedet
+    setTimeout(() => beskedRef.current?.focus(), 0)
+  }
+
   const steg1 = students.filter(s => s.steg === 1)
   const steg2 = students.filter(s => s.steg === 2)
   const steg3 = students.filter(s => s.steg === 3)
@@ -42,6 +55,32 @@ export default function RektorView({ students }) {
         </div>
       </div>
 
+      <p ref={beskedRef} tabIndex={-1} role="status" className={besked ? styles.besked : styles.beskedTomt}>{besked}</p>
+
+      {steg2.length > 0 && (
+        <Card className={styles.beslutCard}>
+          <h2 className={styles.beslutTitle}>Beslut om steg 3</h2>
+          <p className={styles.beslutText}>
+            De här eleverna har hög frånvaro (steg 2). Rektor beslutar om en fördjupad utredning ska starta. Då tar elevhälsan över ärendet.
+          </p>
+          {steg2.map(s => (
+            <div key={s.id} className={styles.beslutRow}>
+              <Avatar name={s.name} color="warn" size="sm" />
+              <div className={styles.beslutInfo}>
+                <div className={styles.beslutName}>{s.name} · {s.klass}</div>
+                <div className={styles.beslutStats}>{s.totalProcent}% total frånvaro · mentors checklista: {Object.values(s.steg2Checks).filter(Boolean).length} av 5 klara</div>
+              </div>
+              <button type="button" className={styles.beslutBtn} onClick={() => besluta(s, true)} aria-label={`Besluta om steg 3 för ${s.name}`}>
+                Besluta om steg 3
+              </button>
+            </div>
+          ))}
+          <p className={styles.beslutNote}>
+            Beslutet sparas inte i appen. Det försvinner när sidan stängs eller laddas om. Dokumentera beslutet i Prorenata.
+          </p>
+        </Card>
+      )}
+
       {steg3.length > 0 && (
         <Card className={styles.alertCard}>
           <div className={styles.alertTitle}>Elever med problematisk frånvaro – kräver åtgärd</div>
@@ -52,6 +91,9 @@ export default function RektorView({ students }) {
               <span className={styles.alertKlass}>{s.klass}</span>
               <span className={styles.alertStats}>{s.totalProcent}% total frånvaro</span>
               <Badge color="danger">Steg 3</Badge>
+              <button type="button" className={styles.angraBtn} onClick={() => besluta(s, false)} aria-label={`Ångra beslutet om steg 3 för ${s.name}`}>
+                Ångra beslutet
+              </button>
             </div>
           ))}
         </Card>

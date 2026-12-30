@@ -49,6 +49,7 @@
 
 .alertRow {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
   padding: 6px 0;
@@ -73,6 +74,48 @@
   color: var(--danger);
   font-family: 'DM Mono', monospace;
 }
+
+/* Rektors beslut om steg 3 */
+.beskedTomt { margin: 0; }
+.besked {
+  margin-bottom: 1rem;
+  padding: 12px 16px;
+  font-size: 14px;
+  color: var(--accent-text);
+  background: var(--accent-light);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-sm);
+}
+.beslutCard { margin-bottom: 1.5rem; }
+.beslutTitle { font-family: var(--n-font-display); font-weight: 400; font-size: 21px; line-height: 1.2; margin-bottom: 6px; }
+.beslutText { font-size: 14px; color: var(--text-secondary); margin-bottom: 8px; }
+.beslutRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+.beslutInfo { flex: 1 1 180px; min-width: 0; }
+.beslutName { font-size: 14px; font-weight: 500; }
+.beslutStats { font-size: 13px; color: var(--text-muted); }
+.beslutBtn,
+.angraBtn {
+  min-height: 44px;
+  padding: 8px 18px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.beslutBtn { background: var(--accent); color: var(--on-accent); border: 1.5px solid var(--accent); }
+.angraBtn { background: none; color: var(--danger-text); border: 1.5px solid var(--danger); }
+.beslutBtn:focus-visible,
+.angraBtn:focus-visible,
+.besked:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.beslutNote { font-size: 13px; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 10px; margin-top: 2px; }
 
 .klassCard {
   margin-bottom: 1rem;
