@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { getStegColor, getStegLabel } from '../data.js'
-import { Badge, Avatar, Card, StatPill, WarnBanner, EmptyState, LogEntry, CheckItem, SparaInfo } from './UI.jsx'
+import { Badge, Avatar, Card, StatPill, WarnBanner, EmptyState, LogEntry, CheckItem, SparaInfo, BeslutInfo } from './UI.jsx'
 import styles from './MentorView.module.css'
 
 const STEG2_ITEMS = [
@@ -236,6 +236,7 @@ export default function MentorView({ students, addLog, toggleSteg2Check, toggleS
                         </CheckItem>
                       ))}
                     </div>
+                    {selected.steg === 2 && <BeslutInfo roll="mentor" />}
                     {selected.steg2Checks.k5 && (
                       <div className={styles.rektorNote}>
                         ✅ Steg 2 klar. Om frånvaron inte förbättras efter uppföljning – <strong>kontakta rektor</strong> för beslut om steg 3.
@@ -255,6 +256,7 @@ export default function MentorView({ students, addLog, toggleSteg2Check, toggleS
                     <div className={styles.triggerBox} style={{ background: 'var(--danger-light)', borderColor: 'var(--danger-line)' }}>
                       Rektor har beslutat om fördjupad utredning. Ärendet leds nu av Elevhälsan.
                     </div>
+                    <BeslutInfo roll="mentor" beslutat />
                     <div className={styles.checkSection}>
                       <div className={styles.checkTitle}>Status utredning</div>
                       {[

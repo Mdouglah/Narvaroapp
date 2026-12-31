@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { getStegColor, getStegLabel } from '../data.js'
-import { Badge, Avatar, Card, EmptyState, LogEntry, CheckItem, SectionTitle, SparaInfo } from './UI.jsx'
+import { Badge, Avatar, Card, EmptyState, LogEntry, CheckItem, SectionTitle, SparaInfo, BeslutInfo } from './UI.jsx'
 import styles from './ElevhalsaView.module.css'
 
 const LOG_TYPES = ['Notering', 'Kontakt', 'Möte', 'Kartläggning', 'Utredning']
@@ -41,6 +41,7 @@ export default function ElevhalsaView({ students, addLog, toggleSteg3Check }) {
 
       {activeTab === 'ärenden' && (
         <div>
+          <BeslutInfo roll="elevhalsa" beslutat={kritiska.length > 0} />
           {activeArenden.length === 0
             ? <EmptyState text="Inga aktiva ärenden just nu." />
             : activeArenden.map(s => (
@@ -91,6 +92,7 @@ export default function ElevhalsaView({ students, addLog, toggleSteg3Check }) {
 
       {activeTab === 'utredningar' && (
         <div>
+          <BeslutInfo roll="elevhalsa" beslutat={kritiska.length > 0} />
           {kritiska.length === 0
             ? <EmptyState text="Inga fördjupade utredningar aktiva." />
             : kritiska.map(s => (

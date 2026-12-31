@@ -65,6 +65,20 @@ export function SparaInfo() {
   )
 }
 
+// Rektors beslut finns bara i det öppna fönstret. Det sparas inte och skickas inte till andra datorer.
+export function BeslutInfo({ roll, beslutat }) {
+  return (
+    <p className={styles.sparaInfo}>
+      ⚠️ <strong>{beslutat
+        ? 'Beslutet syns bara här och försvinner när sidan stängs eller laddas om.'
+        : 'Rektors beslut om steg 3 syns inte här om det togs på en annan dator eller innan sidan laddades om.'}</strong>{' '}
+      {roll === 'rektor'
+        ? 'Det skickas inte till någon annan. Dokumentera det i Prorenata och meddela mentor och elevhälsan.'
+        : 'Kontrollera i Prorenata eller fråga rektor vad som gäller.'}
+    </p>
+  )
+}
+
 export function EmptyState({ text }) {
   return <div className={styles.empty}>{text}</div>
 }

@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { getStegColor, getStegLabel } from '../data.js'
-import { Badge, Avatar, Card } from './UI.jsx'
+import { Badge, Avatar, BeslutInfo, Card } from './UI.jsx'
 import styles from './RektorView.module.css'
 
 export default function RektorView({ students, beslutaSteg3 }) {
@@ -10,8 +10,8 @@ export default function RektorView({ students, beslutaSteg3 }) {
   function besluta(student, value) {
     beslutaSteg3(student.id, value)
     setBesked(value
-      ? `Beslutet är registrerat. ${student.name} är nu på steg 3 och ärendet leds av elevhälsan.`
-      : `Beslutet om steg 3 är ångrat för ${student.name}.`)
+      ? `${student.name} visas nu på steg 3. Beslutet syns bara här och försvinner när sidan stängs eller laddas om. Dokumentera det i Prorenata och meddela mentor och elevhälsan.`
+      : `Beslutet om steg 3 är ångrat för ${student.name}. Har du redan dokumenterat eller meddelat beslutet? Rätta det där också.`)
     // Knappen man tryckte på försvinner – flytta markeringen till beskedet
     setTimeout(() => beskedRef.current?.focus(), 0)
   }
@@ -75,9 +75,7 @@ export default function RektorView({ students, beslutaSteg3 }) {
               </button>
             </div>
           ))}
-          <p className={styles.beslutNote}>
-            Beslutet sparas inte i appen. Det försvinner när sidan stängs eller laddas om. Dokumentera beslutet i Prorenata.
-          </p>
+          <BeslutInfo roll="rektor" beslutat />
         </Card>
       )}
 
